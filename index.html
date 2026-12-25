@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#210817">
+<title>Happy Birthday Manisha 🎀</title>
+
+<style>
+:root {
+  --bg:#190713;
+  --pink:#ff4fa3;
+  --light:#ffb6dc;
+  --gold:#ffd58a;
+}
+
+* { box-sizing:border-box; }
+
+html { scroll-behavior:smooth; }
+
+body {
+  margin:0;
+  min-height:100vh;
+  font-family:Arial, sans-serif;
+  color:#fff2fa;
+  background:radial-gradient(ellipse at 50% 30%,#58163d 0%,#300d25 45%,var(--bg) 100%);
+  overflow-x:hidden;
+}
+
+button,input { font:inherit; }
+
+button { -webkit-tap-highlight-color:transparent; }
+
+.screen {
+  display:none;
+  min-height:100vh;
+  min-height:100dvh;
+  padding:45px 18px;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  text-align:center;
+  position:relative;
+  isolation:isolate;
+}
+
+.screen.active {
+  display:flex;
+  animation:appear .35s ease-out;
+}
+
+@keyframes appear {
+  from { opacity:0; transform:translateY(8px); }
+  to { opacity:1; transform:translateY(0); }
+}
+
+h1 {
+  font-size:clamp(38px,10vw,58px);
+  line-height:1.12;
+  margin:14px 0;
+}
+
+h2 { font-size:clamp(23px,6vw,30px); }
+
+p { line-height:1.7; }
+
+.pink { color:#ff8fc8; }
+.gold { color:var(--gold); }
+.small { font-size:14px; color:#eac9dc; }
+
+.btn {
+  border:1px solid #ffd0e7;
+  border-radius:50px;
+  padding:14px 25px;
+  margin-top:22px;
+  color:white;
+  font-weight:bold;
+  background:linear-gradient(135deg,#ff91ca,#ff1688,#c20d69);
+  box-shadow:0 0 22px #ff3e9b66;
+  cursor:pointer;
+  transition:transform .15s;
+}
+
+.btn:active { transform:scale(.96); }
+
+.heart {
+  font-size:82px;
+  filter:drop-shadow(0 0 18px #ff3e9b);
+  animation:pulse 1.4s infinite;
+}
+
+@keyframes pulse {
+  50% { transform:scale(1.1); }
+}
+
+#effects,#lights,#sparkles {
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  overflow:hidden;
+}
+
+#effects { z-index:10; }
+#lights,#sparkles { z-index:0; }
+
+.fall {
+  position:absolute;
+  top:-35px;
+  animation:fall linear forwards;
+}
+
+@keyframes fall {
+  to { transform:translateY(110vh) rotate(480deg); opacity:.2; }
+}
+
+.light {
+  position:absolute;
+  top:15px;
+  width:8px;
+  height:12px;
+  border-radius:50%;
+  background:#fff5c9;
+  box-shadow:0 0 9px 4px #ff4fa3;
+  animation:blink 1s infinite alternate;
+}
+
+@keyframes blink {
+  to { opacity:.3; filter:brightness(1.8); }
+}
+
+.spark {
+  position:absolute;
+  width:4px;
+  height:4px;
+  border-radius:50%;
+  background:#fff1ae;
+  box-shadow:0 0 9px 3px #ff9dcc;
+  animation:twinkle 1s infinite alternate;
+}
+
+@keyframes twinkle {
+  to { opacity:.2; transform:scale(.5); }
+}
+
+/* Side balloons */
+.decorations {
+  position:fixed;
+  top:105px;
+  left:5px;
+  right:5px;
+  display:flex;
+  justify-content:space-between;
+  pointer-events:none;
+  z-index:0;
+}
+
+.side {
+  display:flex;
+  flex-direction:column;
+  gap:45px;
+}
+
+.decor-balloon {
+  width:clamp(32px,8vw,56px);
+  height:clamp(44px,11vw,72px);
+  border-radius:50%;
+  background:radial-gradient(circle at 30% 22%,white 0%,#ffb4dc 12%,#ff1688 42%,#920747 100%);
+  box-shadow:0 0 17px #ff4fa355;
+  animation:float 3s ease-in-out infinite;
+}
+
+.decor-balloon.purple {
+  background:radial-gradient(circle at 30% 22%,white 0%,#ffc8ff 12%,#e43cff 42%,#76118b 100%);
+}
+
+@keyframes float {
+  50% { transform:translateY(-10px) rotate(4deg); }
+}
+
+/* Birthday cake */
+.cake-stage {
+  width:min(320px,94vw);
+  height:300px;
+  position:relative;
+  margin:15px auto 0;
+}
+
+.cake-shadow {
+  position:absolute;
+  bottom:22px;
+  left:10%;
+  width:80%;
+  height:22px;
+  border-radius:50%;
+  background:#0008;
+  filter:blur(10px);
+}
+
+.cake-stand {
+  position:absolute;
+  bottom:28px;
+  left:7%;
+  width:86%;
+  height:22px;
+  border-radius:50%;
+  background:linear-gradient(#fff0fa,#ffb5d9,#b74c86);
+  box-shadow:0 5px 12px #0007;
+}
+
+.cake {
+  position:absolute;
+  left:15%;
+  bottom:49px;
+  width:70%;
+  height:115px;
+  border-radius:15px 15px 23px 23px;
+  background:linear-gradient(90deg,#bd1a67,#ff9bcb,#ffd5e9,#ff83bb,#b91a65);
+  box-shadow:inset 0 -12px #d52a79,0 12px 20px #0005;
+}
+
+.cake-top {
+  position:absolute;
+  top:-20px;
+  width:100%;
+  height:42px;
+  border-radius:50%;
+  background:linear-gradient(#fffaff,#ffe0ef,#ffacd2);
+}
+
+.drip {
+  position:absolute;
+  top:5px;
+  left:8%;
+  width:12%;
+  height:25px;
+  border-radius:0 0 12px 12px;
+  background:#ffb7d8;
+}
+
+.drip:nth-child(2) { left:31%; height:18px; }
+.drip:nth-child(3) { left:54%; height:30px; }
+.drip:nth-child(4) { left:78%; height:20px; }
+
+.cake-name {
+  position:absolute;
+  top:48%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  font-family:"Brush Script MT",cursive;
+  font-size:clamp(19px,6vw,27px);
+  font-style:italic;
+  font-weight:bold;
+  color:white;
+  text-shadow:2px 3px #a51d5c,0 0 8px #fff;
+  white-space:nowrap;
+}
+
+.cake-ribbon {
+  position:absolute;
+  left:0;
+  bottom:13px;
+  width:100%;
+  height:12px;
+  background:linear-gradient(#ffe6f3,#ff64ad,#c91c70);
+}
+
+.candle {
+  position:absolute;
+  z-index:3;
+  bottom:155px;
+  width:12px;
+  height:48px;
+  border-radius:3px;
+  background:repeating-linear-gradient(45deg,#fff 0 6px,#ff65ad 6px 12px);
+}
+
+.c1 { left:24%; height:39px; }
+.c2 { left:36%; height:50px; }
+.c3 { left:48%; height:58px; }
+.c4 { left:60%; height:49px; }
+.c5 { left:72%; height:38px; }
+
+.flame {
+  position:absolute;
+  top:-23px;
+  left:1px;
+  width:10px;
+  height:20px;
+  border-radius:60% 40% 60% 40%;
+  background:linear-gradient(#fffde0,#ffe36d,#ff8b19,#ff493a);
+  box-shadow:0 0 12px #ffdb69,0 0 25px #ff8d24;
+  animation:flicker .3s infinite alternate;
+}
+
+@keyframes flicker {
+  to { transform:rotate(8deg) scale(1.08); }
+}
+
+.cake-berries {
+  position:absolute;
+  top:-32px;
+  width:100%;
+  font-size:22px;
+}
+
+.cake-bow {
+  position:absolute;
+  bottom:-10px;
+  left:50%;
+  transform:translateX(-50%);
+  font-size:40px;
+}
+
+.balloons {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:14px;
+  margin:25px 0;
+}
+
+.balloon {
+  width:45px;
+  height:61px;
+  border:0;
+  border-radius:50%;
+  background:radial-gradient(circle at 30% 20%,white,#ff9bcc 20%,#f21b87 65%,#9a074f);
+  box-shadow:inset -7px -7px 10px #0003,0 0 10px #ff6ab555;
+  animation:float 2.5s infinite;
+}
+
+.balloon:nth-child(2n) {
+  background:radial-gradient(circle at 30% 20%,white,#e8a7ff 20%,#c62fe7 65%,#681080);
+}
+
+.balloon:disabled {
+  opacity:0;
+  transform:scale(.1);
+  pointer-events:none;
+}
+
+.reason {
+  margin:9px auto;
+  padding:12px;
+  max-width:360px;
+  text-align:left;
+  border:1px solid #ff85c266;
+  border-radius:13px;
+  background:#ffffff0d;
+}
+
+.photo-frame {
+  width:220px;
+  height:275px;
+  padding:5px;
+  margin:20px auto;
+  border:2px solid #ff85c2;
+  border-radius:17px;
+  box-shadow:0 0 25px #ff3e9b44;
+}
+
+.photo-frame img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:11px;
+}
+
+.envelope {
+  width:230px;
+  height:135px;
+  margin:20px;
+  font-size:55px;
+  border:1px solid #ffd0e7;
+  border-radius:12px;
+  background:linear-gradient(135deg,#ffb6d6,#d52c7c);
+  box-shadow:0 0 25px #ff3e9b55;
+  cursor:pointer;
+}
+
+.letter {
+  display:none;
+  max-width:360px;
+  padding:22px;
+  text-align:left;
+  color:#652747;
+  background:#fff1f8;
+  border-radius:16px;
+  line-height:1.8;
+  box-shadow:0 0 28px #ff4fa344;
+}
+
+.letter p { margin:10px 0; }
+
+@media(max-width:400px) {
+  .screen { padding-left:12px; padding-right:12px; }
+  .decorations { top:85px; }
+  .side { gap:32px; }
+}
+</style>
+</head>
+
+<body>
+<div id="effects"></div>
+<div id="lights"></div>
+<div id="sparkles"></div>
+
+<div class="decorations" aria-hidden="true">
+  <div class="side">
+    <div class="decor-balloon"></div>
+    <div class="decor-balloon purple"></div>
+    <div class="decor-balloon"></div>
+  </div>
+  <div class="side">
+    <div class="decor-balloon"></div>
+    <div class="decor-balloon purple"></div>
+    <div class="decor-balloon"></div>
+  </div>
+</div>
+
+<!-- Screen 1 -->
+<section class="screen active" id="s1">
+  <div class="heart">💖</div>
+  <p class="gold">A LITTLE SURPRISE FOR YOU</p>
+  <h1 class="pink">Hey, Manisha!</h1>
+  <p>तुम्हारे बड़े भाई ने तुम्हारे लिए एक छोटा सा सरप्राइज़ बनाया है ✨</p>
+  <button class="btn" onclick="goToScreen(2)">Open Your Surprise 💌</button>
+</section>
+
+<!-- Screen 2 -->
+<section class="screen" id="s2">
+  <div style="font-size:65px">🌙✨</div>
+  <p class="gold">MAKE A WISH...</p>
+  <h1>Happy<br><span class="pink">Birthday</span></h1>
+  <p>आज का दिन तुम्हारे नाम है, प्यारी बहन! 💗</p>
+  <button class="btn" onclick="goToScreen(3)">Continue ✨</button>
+</section>
+
+<!-- Screen 3 -->
+<section class="screen" id="s3">
+  <div style="font-size:65px">🎀</div>
+  <h1 class="pink">Happy Birthday,<br>Manisha!</h1>
+  <p>You're turning <span class="gold">19</span>! 🎉</p>
+  <button class="btn" onclick="goToScreen(4)">See Your Birthday Cake 🎂</button>
+</section>
+
+<!-- Screen 4 -->
+<section class="screen" id="s4">
+  <p class="gold">MADE WITH LOVE</p>
+  <h2>Make a Wish, Manisha! 🎂</h2>
+
+  <div class="cake-stage">
+    <div class="cake-shadow"></div>
+    <div class="cake-stand"></div>
+
+    <div class="cake">
+      <div class="cake-top">
+        <span class="drip"></span>
+        <span class="drip"></span>
+        <span class="drip"></span>
+        <span class="drip"></span>
+      </div>
+
+      <div class="candle c1"><span class="flame"></span></div>
+      <div class="candle c2"><span class="flame"></span></div>
+      <div class="candle c3"><span class="flame"></span></div>
+      <div class="candle c4"><span class="flame"></span></div>
+      <div class="candle c5"><span class="flame"></span></div>
+
+      <div class="cake-berries">🍓　　　 🌹</div>
+      <div class="cake-name">MANISHA 🎀</div>
+      <div class="cake-ribbon"></div>
+      <div class="cake-bow">🎀</div>
+    </div>
+  </div>
+
+  <h2 class="pink">Happy Birthday, Manisha!</h2>
+  <p class="small">Five glowing candles, endless wishes ✨</p>
+  <button class="btn" onclick="goToScreen(5)">Pop the Balloons 🎈</button>
+</section>
+
+<!-- Screen 5 -->
+<section class="screen" id="s5">
+  <h2>Pop the Balloons 🎈</h2>
+  <p class="small">Pop all five to reveal your surprises!</p>
+
+  <div class="balloons" id="balloons">
+    <button class="balloon" aria-label="Pop balloon 1" onclick="popBalloon(this,1)"></button>
+    <button class="balloon" aria-label="Pop balloon 2" onclick="popBalloon(this,2)"></button>
+    <button class="balloon" aria-label="Pop balloon 3" onclick="popBalloon(this,3)"></button>
+    <button class="balloon" aria-label="Pop balloon 4" onclick="popBalloon(this,4)"></button>
+    <button class="balloon" aria-label="Pop balloon 5" onclick="popBalloon(this,5)"></button>
+  </div>
+
+  <div id="reasons"></div>
+  <button class="btn" id="balloonNext" style="display:none"
+    onclick="goToScreen(6)">Continue 💛</button>
+</section>
+
+<!-- Screen 6 -->
+<section class="screen" id="s6">
+  <h2>A Little Photo Moment 📸</h2>
+  <p class="small">Choose a photo to make this memory yours.</p>
+
+  <div class="photo-frame">
+    <img id="photoImg"
+      alt="Your chosen birthday photo"
+      src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='400'%3E%3Crect width='100%25' height='100%25' fill='%23581942'/%3E%3Ctext x='50%25' y='48%25' font-size='70' text-anchor='middle' fill='%23ff9dcc'%3E💗%3C/text%3E%3Ctext x='50%25' y='65%25' font-size='18' text-anchor='middle' fill='white'%3EYour Memory%3C/text%3E%3C/svg%3E">
+  </div>
+
+  <label class="btn">
+    Choose Photo
+    <input id="photoFile" type="file" accept="image/*" hidden>
+  </label>
+
+  <button class="btn" onclick="goToScreen(7)">Read Your Letter 💌</button>
+</section>
+
+<!-- Screen 7 -->
+<section class="screen" id="s7">
+  <h2>One Last Thing,<br><span class="pink">Manisha...</span></h2>
+  <p class="small">Tap the envelope to open your letter.</p>
+
+  <button class="envelope" id="envelope"
+    onclick="openLetter()" aria-label="Open birthday letter">💌</button>
+
+  <div class="letter" id="letter">
+    <h3 style="color:#d72e7c">मेरी प्यारी बहन Manisha, 💗</h3>
+    <p>19वें जन्मदिन की तुम्हें ढेर सारी शुभकामनाएँ! 🎉</p>
+    <p>एक बहन का रिश्ता दुनिया के सबसे प्यारे और अनमोल रिश्तों में से एक होता है। तुम हमेशा घर और आस-पास के लोगों के चेहरे पर मुस्कान लाती हो।</p>
+    <p>मेरी बस यही दुआ है कि तुम्हारा यह नया साल ढेर सारी खुशियाँ, अच्छी सेहत, कामयाबी और खूबसूरत यादें लेकर आए।</p>
+    <p>तुम्हारे हर सपने पूरे हों और तुम जीवन में हमेशा आगे बढ़ती रहो। याद रखना, तुम्हें कभी भी किसी चीज़ की ज़रूरत हो या कोई बात शेयर करनी हो, तुम्हारा यह भाई हमेशा तुम्हारे साथ है। ✨</p>
+    <p style="text-align:right;color:#d72e7c;font-weight:bold">— तुम्हारा भाई, Shubham 💖</p>
+  </div>
+
+  <button class="btn" id="letterNext" style="display:none"
+    onclick="goToScreen(8)">Final Surprise ✨</button>
+</section>
+
+<!-- Screen 8 -->
+<section class="screen" id="s8">
+  <div class="heart">🎉</div>
+  <h1>HAPPY<br><span class="pink">BIRTHDAY</span></h1>
+  <h2 class="gold">MANISHA 🎀</h2>
+  <p>तुम्हारी ज़िंदगी हमेशा खुशियों, हँसी और सफलता से भरी रहे। 💖</p>
+  <p>ढेर सारे प्यार और दुआओं के साथ,</p>
+  <h2 class="pink">तुम्हारा भाई, Shubham</h2>
+  <p class="pink">हमेशा खुश रहो, प्यारी बहन! 💗</p>
+  <button class="btn" onclick="restart()">Replay ↻</button>
+</section>
+
+<script>
+"use strict";
+
+/* Navigation: one reliable function for every screen */
+let currentScreen = 1;
+const poppedBalloons = new Set();
+
+function goToScreen(number) {
+  const target = document.getElementById("s" + number);
+  if (!target) return;
+
+  document.querySelectorAll(".screen").forEach(function(screen) {
+    screen.classList.remove("active");
+  });
+
+  target.classList.add("active");
+  currentScreen = number;
+  window.scrollTo(0, 0);
+
+  if (number === 8) celebrate();
+}
+
+/* Balloon messages (Brother-Sister theme) */
+const messages = [
+  "🎀 तुम जैसी बहन होना वाकई किस्मत की बात है।",
+  "✨ तुम्हारी हँसी और पॉज़िटिविटी हर पल को खास बना देती है।",
+  "🌸 तुम्हारा साफ दिल और दूसरों की परवाह करना तुम्हें सबसे अच्छा बनाता है।",
+  "💫 भगवान करे तुम्हारे सारे सपने सच हों और तुम्हें खूब कामयाबी मिले।",
+  "💖 हमेशा खुश रहो और ऐसे ही मुस्कुराती रहो, तुम्हारा भाई हमेशा साथ है।"
+];
+
+function popBalloon(button, number) {
+  if (poppedBalloons.has(number)) return;
+
+  poppedBalloons.add(number);
+  button.disabled = true;
+  button.style.display = "none";
+
+  const card = document.createElement("div");
+  card.className = "reason";
+
+  const heading = document.createElement("strong");
+  heading.className = "pink";
+  heading.textContent = "REASON NO. " + number;
+
+  const message = document.createElement("p");
+  message.textContent = messages[number - 1];
+
+  card.appendChild(heading);
+  card.appendChild(message);
+  document.getElementById("reasons").appendChild(card);
+
+  if (poppedBalloons.size === 5) {
+    document.getElementById("balloonNext").style.display = "inline-block";
+  }
+}
+
+/* Birthday letter */
+function openLetter() {
+  document.getElementById("envelope").style.display = "none";
+  document.getElementById("letter").style.display = "block";
+  document.getElementById("letterNext").style.display = "inline-block";
+}
+
+/* Local photo selection; no upload to a server */
+document.getElementById("photoFile").addEventListener("change", function(event) {
+  const file = event.target.files && event.target.files[0];
+  if (!file || !file.type.startsWith("image/")) return;
+
+  const reader = new FileReader();
+
+  reader.onload = function() {
+    document.getElementById("photoImg").src = reader.result;
+  };
+
+  reader.onerror = function() {
+    alert("Could not load this photo. Please try another image.");
+  };
+
+  reader.readAsDataURL(file);
+});
+
+/* Decorations */
+(function createDecorations() {
+  const effectLayer = document.getElementById("effects");
+  const lightLayer = document.getElementById("lights");
+  const sparkleLayer = document.getElementById("sparkles");
+  const symbols = ["🌸","🌷","✨","🎀","💖","💕","✦"];
+
+  for (let i = 0; i < 24; i++) {
+    const item = document.createElement("span");
+    item.className = "fall";
+    item.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+    item.style.left = Math.random() * 100 + "vw";
+    item.style.fontSize = (13 + Math.random() * 12) + "px";
+    item.style.animationDuration = (8 + Math.random() * 8) + "s";
+    item.style.animationDelay = (-Math.random() * 12) + "s";
+    effectLayer.appendChild(item);
+  }
+
+  for (let i = 0; i < 28; i++) {
+    const light = document.createElement("span");
+    light.className = "light";
+    light.style.left = (i / 27 * 100) + "%";
+    light.style.animationDelay = (-Math.random() * 2) + "s";
+    lightLayer.appendChild(light);
+  }
+
+  for (let i = 0; i < 50; i++) {
+    const sparkle = document.createElement("span");
+    sparkle.className = "spark";
+    sparkle.style.left = Math.random() * 100 + "%";
+    sparkle.style.top = Math.random() * 100 + "%";
+    sparkle.style.animationDelay = (-Math.random() * 2) + "s";
+    sparkleLayer.appendChild(sparkle);
+  }
+})();
+
+/* Final celebration */
+function celebrate() {
+  const effectLayer = document.getElementById("effects");
+
+  for (let i = 0; i < 25; i++) {
+    const item = document.createElement("span");
+    item.className = "fall";
+    item.textContent = ["🎉","💖","✨","🌸","🎀"][i % 5];
+    item.style.left = Math.random() * 100 + "vw";
+    item.style.fontSize = (18 + Math.random() * 12) + "px";
+    item.style.animationDuration = (3 + Math.random() * 3) + "s";
+    item.style.animationDelay = (Math.random() * 1.5) + "s";
+    effectLayer.appendChild(item);
+
+    window.setTimeout(function() {
+      item.remove();
+    }, 6500);
+  }
+}
+
+/* Replay from the beginning */
+function restart() {
+  poppedBalloons.clear();
+
+  document.querySelectorAll(".balloon").forEach(function(balloon) {
+    balloon.disabled = false;
+    balloon.style.display = "block";
+  });
+
+  document.getElementById("reasons").replaceChildren();
+  document.getElementById("balloonNext").style.display = "none";
+  document.getElementById("envelope").style.display = "block";
+  document.getElementById("letter").style.display = "none";
+  document.getElementById("letterNext").style.display = "none";
+
+  goToScreen(1);
+}
+</script>
+</body>
+</html>
